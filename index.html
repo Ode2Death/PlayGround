@@ -31,7 +31,7 @@
         <div class="intro-copy">
           <div class="eyebrow"><span class="eyebrow-line"></span> FIELD NOTES · DAY <span id="day-count">01</span></div>
           <h1>A collection that<br><em>collects itself.</em></h1>
-          <p>Every card you find wakes the archive a little more. Soon, the discoveries start finding <i>you.</i></p>
+          <p>Gather zodiac cards, raise each constellation's stars, and level your cards to shape the material for the next discovery.</p>
         </div>
         <div class="resource-strip" aria-label="Your resources">
           <div class="resource"><span class="resource-icon sparks-icon">✦</span><div><span class="resource-label">SIGNAL</span><strong id="signal-count">0</strong><small id="signal-rate">+0.00 / sec</small></div></div>
@@ -72,6 +72,11 @@
             <div class="horizon-copy"><span class="micro-label">A LITTLE CLOSER</span><h2 id="horizon-title">Something is listening.</h2><p id="horizon-description">Gather a few signals to coax your first card out of the dark.</p></div>
           </div>
           <div class="threshold-note"><span class="tiny-star">✧</span><span>Discoveries need <b id="threshold-short">8.0</b> signal right now.<br><span class="muted">Each new card makes the next one easier.</span></span></div>
+          <div class="material-progress" aria-live="polite">
+            <div class="material-progress-head"><span>ASTRAL MATERIAL</span><b id="material-count">0 / 0</b></div>
+            <div class="material-track"><div class="material-fill" id="material-fill"></div></div>
+            <small>Made by your leveled cards · <b id="material-rate">+0.00</b> / sec</small>
+          </div>
           <div class="next-progress"><div class="next-progress-head"><span>COLLECTION PACE</span><b id="pace-label">JUST BEGINNING</b></div><div class="pace-bars" id="pace-bars"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         </aside>
 
@@ -86,6 +91,14 @@
           </div>
           <div class="upgrade-tip"><span>✦</span> Find cards to earn signal and stardust, even while away.</div>
         </aside>
+      </section>
+
+      <section class="zodiac-section" aria-labelledby="zodiac-heading">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR CONSTELLATIONS</div><h2 id="zodiac-heading">The twelve <em>signs</em></h2></div>
+          <div class="collection-heading-right">Stars belong to each sign and brighten its cards.</div>
+        </div>
+        <div class="sign-grid" id="sign-grid" aria-label="Zodiac sign star levels"></div>
       </section>
 
       <section class="collection-section" aria-labelledby="collection-heading">
