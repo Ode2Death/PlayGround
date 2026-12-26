@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101719">
+  <meta name="description" content="A little, living card-collecting incremental game. The more you find, the faster the archive blooms.">
+  <link rel="icon" href="data:,">
+  <title>The Little Archive — a card collecting game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="The Little Archive home">
+        <span class="brand-mark"><span>✳</span></span>
+        <span class="brand-name">the little <b>archive</b></span>
+      </a>
+      <div class="topbar-right">
+        <span class="save-state"><i></i> <span id="save-status">AUTOSAVED</span></span>
+        <button class="icon-button" id="sound-toggle" type="button" aria-label="Toggle sound" title="Toggle sound">♫</button>
+        <button class="icon-button reset-button" id="reset-button" type="button" aria-label="Start a new archive" title="Start a new archive">↺</button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro-row">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> FIELD NOTES · DAY <span id="day-count">01</span></div>
+          <h1>A collection that<br><em>collects itself.</em></h1>
+          <p>Every card you find wakes the archive a little more. Soon, the discoveries start finding <i>you.</i></p>
+        </div>
+        <div class="resource-strip" aria-label="Your resources">
+          <div class="resource"><span class="resource-icon sparks-icon">✦</span><div><span class="resource-label">SIGNAL</span><strong id="signal-count">0</strong><small id="signal-rate">+0.00 / sec</small></div></div>
+          <div class="resource-divider"></div>
+          <div class="resource"><span class="resource-icon dust-icon">✧</span><div><span class="resource-label">STARDUST</span><strong id="dust-count">0</strong><small id="dust-rate">+0.00 / sec</small></div></div>
+          <div class="resource-divider"></div>
+          <div class="resource collection-stat"><span class="resource-icon cards-icon">▤</span><div><span class="resource-label">IN YOUR DECK</span><strong><span id="collection-count">0</span><small class="out-of"> / 18</small></strong><small>unique finds</small></div></div>
+        </div>
+      </section>
+
+      <section class="play-layout" aria-label="Archive controls">
+        <article class="pulse-panel panel">
+          <div class="panel-topline"><span>01 — THE OBSERVATORY</span><span class="live-indicator"><i></i> LISTENING</span></div>
+          <div class="orbit-scene" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+            <div class="orbit-star star-one">✦</div><div class="orbit-star star-two">·</div><div class="orbit-star star-three">✧</div>
+            <div class="moon"><span>✳</span></div>
+            <div class="scene-caption">A signal from somewhere<br><b>just beyond the known.</b></div>
+          </div>
+          <div class="pulse-footer">
+            <div class="progress-copy"><span>NEXT DISCOVERY</span><span><b id="signal-progress">0.0</b> <i>/</i> <span id="signal-goal">8.0</span></span></div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div><span class="progress-glint"></span></div>
+            <div class="pace-note"><span class="pace-spark">↗</span> Your growing collection is speeding things up <b id="pace-bonus">+0%</b></div>
+            <button class="pulse-button" id="pulse-button" type="button">
+              <span class="pulse-symbol">✦</span><span class="pulse-label">SEND A PULSE<small>Tap or press space</small></span><span class="pulse-gain">+<b id="pulse-gain">1</b> <i>✦</i></span>
+            </button>
+          </div>
+        </article>
+
+        <aside class="next-panel panel">
+          <div class="panel-topline"><span>ON THE HORIZON</span><span class="horizon-count" id="horizon-count">01 / 18</span></div>
+          <div id="next-card-wrap" class="next-card-wrap">
+            <div class="mystery-card" id="mystery-card">
+              <div class="mystery-art"><div class="mystery-orbit"></div><span>?</span><i>✧</i></div>
+              <div class="mystery-lines"><i></i><i></i><i></i></div>
+              <div class="mystery-label">YOUR NEXT FIND</div>
+            </div>
+            <div class="horizon-copy"><span class="micro-label">A LITTLE CLOSER</span><h2 id="horizon-title">Something is listening.</h2><p id="horizon-description">Gather a few signals to coax your first card out of the dark.</p></div>
+          </div>
+          <div class="threshold-note"><span class="tiny-star">✧</span><span>Discoveries need <b id="threshold-short">8.0</b> signal right now.<br><span class="muted">Each new card makes the next one easier.</span></span></div>
+          <div class="next-progress"><div class="next-progress-head"><span>COLLECTION PACE</span><b id="pace-label">JUST BEGINNING</b></div><div class="pace-bars" id="pace-bars"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </aside>
+
+        <aside class="upgrade-panel panel">
+          <div class="panel-topline"><span>SMALL IMPROVEMENTS</span><span class="upgrade-spark">✧</span></div>
+          <p class="upgrade-intro">A little tinkering goes a long way.</p>
+          <div class="upgrade-card" id="lens-upgrade">
+            <div class="upgrade-icon lens-art">⌕</div><div class="upgrade-details"><div class="upgrade-title">Polished lens <span class="upgrade-level" id="lens-level">0</span></div><p>Each pulse gathers more signal.</p><div class="upgrade-bottom"><span class="upgrade-cost"><i>✧</i> <b id="lens-cost">10</b></span><button class="buy-button" id="buy-lens" type="button">TUNE</button></div></div>
+          </div>
+          <div class="upgrade-card" id="auto-upgrade">
+            <div class="upgrade-icon auto-art">◌</div><div class="upgrade-details"><div class="upgrade-title">Sleeper's thread <span class="upgrade-level" id="auto-level">0</span></div><p>The archive gathers while you wander.</p><div class="upgrade-bottom"><span class="upgrade-cost"><i>✧</i> <b id="auto-cost">14</b></span><button class="buy-button" id="buy-thread" type="button">WEAVE</button></div></div>
+          </div>
+          <div class="upgrade-tip"><span>✦</span> Find cards to earn signal and stardust, even while away.</div>
+        </aside>
+      </section>
+
+      <section class="collection-section" aria-labelledby="collection-heading">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> THE CABINET</div><h2 id="collection-heading">Your little <em>collection</em></h2></div>
+          <div class="collection-heading-right"><span id="collection-subtitle">Every beginning is a good one.</span><span class="sort-control">ORDER <b>BY DISCOVERY ↓</b></span></div>
+        </div>
+        <div class="card-grid" id="card-grid" aria-live="polite"></div>
+        <div class="bottom-note"><span>✳</span> There are no duplicates here. Just new little worlds.</div>
+      </section>
+      <footer><span>THE LITTLE ARCHIVE</span><span>TAKE YOUR TIME. OR DON'T. IT'S YOUR COLLECTION.</span><span>✧</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"><span>✦</span><span id="toast-message">A new discovery!</span></div>
+  <div class="modal-backdrop" id="reset-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reset-title"><div class="modal-star">✧</div><h2 id="reset-title">A fresh page?</h2><p>Your little archive will be tucked away and a brand new one will begin.</p><div class="modal-actions"><button id="cancel-reset" type="button">KEEP THIS ONE</button><button id="confirm-reset" type="button">START AGAIN ↗</button></div></div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
