@@ -23,7 +23,8 @@
   ];
   const LENS_MAX = 5;
   const THREAD_MAX = 5;
-  const THREAD_RATES = [0.13, 0.17, 0.22, 0.29, 0.38];
+  const THREAD_RATES = [0.0325, 0.0425, 0.055, 0.0725, 0.095];
+  const CARD_SIGNAL_SCALE = 0.12;
   const SAVE_KEY = 'little-archive-save-v1';
   const BASE_GOAL = 8;
   const MIN_GOAL = 3.5;
@@ -75,11 +76,13 @@
     }
   }
   function goal() { return Math.max(MIN_GOAL, BASE_GOAL - state.discovered.length * GOAL_STEP); }
+  function cardSignal(item) { return item.signal * CARD_SIGNAL_SCALE; }
+  function rateLabel(rate) { return rate.toFixed(rate < 0.1 ? 3 : 2); }
   function signalRate() {
-    return state.discovered.reduce((sum, index) => sum + CARD_DECK[index].signal, 0) + THREAD_RATES.slice(0, state.thread).reduce((a, b) => a + b, 0);
+    return state.discovered.reduce((sum, index) => sum + cardSignal(CARD_DECK[index]), 0) + THREAD_RATES.slice(0, state.thread).reduce((a, b) => a + b, 0);
   }
   function dustRate() { return state.discovered.reduce((sum, index) => sum + CARD_DECK[index].dust, 0); }
-  function pulseValue() { return 1 + state.lens * 0.5; }
+  function pulseValue() { return 0.25 + state.lens * 0.15; }
   function lensCost() { return Math.round(10 * Math.pow(1.8, state.lens)); }
   function threadCost() { return Math.round(14 * Math.pow(1.95, state.thread)); }
   function format(value, digits = 1) {
@@ -123,7 +126,7 @@
   }
   function doPulse() {
     addSignal(pulseValue());
-    state.dust += 0.8;
+    state.dust += 0.25;
     render();
     saveSoon();
     playChime(0);
@@ -187,9 +190,10 @@
       if (isFound) {
         article.style.setProperty('--card-bg', item.hue);
         article.style.setProperty('--card-color', item.ink);
-        article.setAttribute('aria-label', `${item.name}, ${item.rarity}. ${item.note} Produces ${item.signal.toFixed(2)} signal and ${item.dust.toFixed(2)} stardust per second.`);
-        article.innerHTML = `<div class="card-art"><span class="card-corner">№ ${String(index + 1).padStart(2, '0')}</span><span class="art-orbit"></span><span class="card-glyph">${item.glyph}</span></div><div class="card-info"><span class="card-name" title="${item.name}">${item.name}</span><span class="card-number">${String(index + 1).padStart(2, '0')}</span></div><div class="card-rarity">${item.rarity} · +${item.signal.toFixed(2)} / sec</div>`;
-        article.title = `${item.note} (+${item.signal.toFixed(2)} signal and +${item.dust.toFixed(2)} stardust per second)`;
+        const cardRate = cardSignal(item);
+        article.setAttribute('aria-label', `${item.name}, ${item.rarity}. ${item.note} Produces ${rateLabel(cardRate)} signal and ${item.dust.toFixed(2)} stardust per second.`);
+        article.innerHTML = `<div class="card-art"><span class="card-corner">№ ${String(index + 1).padStart(2, '0')}</span><span class="art-orbit"></span><span class="card-glyph">${item.glyph}</span></div><div class="card-info"><span class="card-name" title="${item.name}">${item.name}</span><span class="card-number">${String(index + 1).padStart(2, '0')}</span></div><div class="card-rarity">${item.rarity} · +${rateLabel(cardRate)} / sec</div>`;
+        article.title = `${item.note} (+${rateLabel(cardRate)} signal and +${item.dust.toFixed(2)} stardust per second)`;
       } else {
         article.setAttribute('aria-label', isNext ? 'Next card to discover' : 'Undiscovered card');
         article.innerHTML = `<div class="empty-symbol">${isNext ? '✧' : '·'}</div><strong>${isNext ? 'Next to find' : 'Undiscovered'}</strong><span>${isNext ? 'THE SKY IS CALLING' : 'A LITTLE MYSTERY'}</span>`;
@@ -209,7 +213,7 @@
     document.getElementById('signal-goal').textContent = goal().toFixed(1);
     document.getElementById('threshold-short').textContent = goal().toFixed(1);
     document.getElementById('progress-fill').style.width = `${Math.min(100, state.signal / goal() * 100)}%`;
-    document.getElementById('pulse-gain').textContent = pulseValue().toFixed(state.lens ? 1 : 0).replace(/\.0$/, '');
+    document.getElementById('pulse-gain').textContent = pulseValue().toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
     document.getElementById('lens-level').textContent = state.lens;
     document.getElementById('auto-level').textContent = state.thread;
     document.getElementById('lens-cost').textContent = state.lens >= LENS_MAX ? 'MAX' : lensCost();
